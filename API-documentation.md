@@ -8,7 +8,7 @@ Data available for the following countries: Belgium, The Netherlands and Luxembo
 Please be mindful if you plan to use this API:
  * This is not a publicly documented API: behavior could change without notice
  * Avoid spamming: this integration refreshes the data every 7 minutes by default
- * Make your client identifiable: this integration uses the following HTTP header `User-Agent: github.com/jdejaegh/irm-kmi-ha`
+ * Make your client identifiable by setting a proper User-Agent header
 
 # Disclaimer
 
@@ -236,7 +236,7 @@ Note that no matter the language set by the parameter `l`, all the languages wil
 - `dawnRiseSeconds` and `dawnSetSeconds`: sunrise and sunset time in seconds after midnight that day.
 - `tempMin` and `tempMax`: minimum and maximum temperature.  Minimum is `null` when not relevant anymore (in the today's forecast when it's the afternoon)  
 - `ww1` and `ww2`: weather condition, which, in combination with `day_night`, give the icon to show (see table in [`obs` key section](#obs-key)). Two values may be given if the condition is forecasted to change during the day.
-- `wwevol`: how the condition will evolve between `ww1` and `ww2`.  Non `null` only if `ww2` is non `null`. Values are null or integer, but I did not investigate what they produce in the app.
+- `wwevol`: how the condition will evolve between `ww1` and `ww2`.  Non `null` only if `ww2` is non `null`. Values are null or integer. The value `0` produces right arrow between the two conditions, value `1` produce a double side arrow between the two conditions.
 
 <img src="https://github.com/jdejaegh/irm-kmi-ha/raw/main/img/monday.png" height="150" alt="Example of two weather conditions">  
 
@@ -703,6 +703,7 @@ You can open an issue if you find a new id and name.
 | 3          | Thunder, Orage, Onweer, Gewitter                                                         |
 | 7          | Fog, Brouillard, Mist, Nebel                                                             |
 | 9          | Cold, Froid, Koude, Kalt                                                                 |
+| 10         | Heat, Chaleur, Hitte, Hitze                                                              |
 | 12         | Thunder Wind Rain, Orage, rafales et averses, Onweer Wind Regen, Gewitter Windböen Regen |
 | 13         | Thunderstorm & strong gusts, Orage et rafales, Onweer en wind, Gewitter und Windböen     |
 | 14         | Thunderstorm & large rainfall, Orage et averses, Onweer en regen, Gewitter und Regen     |
